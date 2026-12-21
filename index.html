@@ -181,6 +181,45 @@ header{background:linear-gradient(110deg,#fff1ad 0%,#ffe48b 46%,#f8d77c 100%);bo
 @media (max-width:680px){body{background-attachment:scroll}.heroart{padding:14px}.hero p{font-size:17px}.artfoot{margin-top:12px;padding-top:12px}.heroart,.poster,.panel,.preview,.resultpanel,.case-card,.case-block{border-radius:9px}#heroKit{padding:6px}#heroKit::after{width:30px;height:14px;bottom:8px;right:8px;box-shadow:inset 0 5px 0 #474444,0 4px 5px #412d2336}.metric{font-size:11px}.tab{font-size:11px}.previewbody{padding-bottom:13px}.stagehead p{font-size:15px}.choice p{font-size:14px}.pick small{font-size:12px}.header nav button{font-size:12px}.btn{line-height:1.35}.case-article .case-deck{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+
+/* Arena atmosphere — the rink is decorative, independent of the content. */
+body{
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 86% 16%,#fff5ce 0%,transparent 42%),
+    radial-gradient(ellipse at 4% 92%,#eacda75c 0%,transparent 47%),
+    radial-gradient(ellipse at 13% 10%,#fffdf3 0%,transparent 43%),
+    linear-gradient(140deg,#f9f4e7 0%,#f2ede1 61%,#ecdfca 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:'';position:fixed;z-index:-1;pointer-events:none;
+  width:112vw;height:clamp(580px,78vh,850px);
+  top:53%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);
+  border:2px solid #aa884b35;border-radius:20%/31%;
+  box-shadow:inset 0 0 0 9px #fff9e52e,0 0 0 10px #d2b37a0d;
+  background:
+    radial-gradient(circle at 50% 50%,#b91f1a25 0 3px,transparent 4px 103px,#b91f1a26 104px 105px,transparent 107px),
+    radial-gradient(circle at 20% 25%,#b91f1a23 0 3px,transparent 4px 67px,#b91f1a19 68px 69px,transparent 71px),
+    radial-gradient(circle at 20% 75%,#b91f1a23 0 3px,transparent 4px 67px,#b91f1a19 68px 69px,transparent 71px),
+    radial-gradient(circle at 80% 25%,#b91f1a23 0 3px,transparent 4px 67px,#b91f1a19 68px 69px,transparent 71px),
+    radial-gradient(circle at 80% 75%,#b91f1a23 0 3px,transparent 4px 67px,#b91f1a19 68px 69px,transparent 71px),
+    linear-gradient(90deg,transparent 31.7%,#638ba327 31.8% 32.05%,transparent 32.15% 49.87%,#b91f1a28 49.9% 50.1%,transparent 50.13% 67.85%,#638ba327 67.95% 68.2%,transparent 68.3%);
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(ellipse at 28% 42%,#fff9e945 0%,transparent 48%),
+    repeating-linear-gradient(128deg,transparent 0 48px,#ac916d06 49px 50px,transparent 51px 90px),
+    repeating-linear-gradient(38deg,transparent 0 75px,#c3a77a07 76px 77px,transparent 78px 150px);
+}
+@media(max-width:680px){
+  body{background-attachment:scroll}
+  body::before{width:190vw;height:620px;top:44%;border-radius:20%/24%;transform:translate(-50%,-50%) rotate(-20deg);opacity:.83}
+  body::after{opacity:.7}
+}
+
 </style></head><body><header><div class="wrap header"><a href="https://t.me/wnegame" class="brand" target="_blank" rel="noopener">ВНЕ ИГРЫ</a><nav aria-label="Разделы сайта"><button id="navGame">Симулятор</button><button id="navLibrary">Библиотека кейсов</button></nav></div></header><main class="wrap"><section id="home"><div class="hero"><div><h1>ВНЕ ИГРЫ:<span>МАРКЕТИНГ</span></h1><p>Создай хоккейный бренд и проведи его через первый сезон.</p><div class="homeactions"><button id="start" class="btn primary">Начать сезон ↗</button><button id="openLibrary" class="btn secondary">Библиотека кейсов ↗</button></div></div><div class="heroart"><div id="heroKit"></div><div class="artfoot">Принимай важные решения и веди клуб к успеху</div></div></div></section><section id="game" class="stage hidden"><div class="stepbar"><span id="stepLabel" class="label"></span><span class="label muted" id="partLabel"></span></div><div class="progress" id="progress"></div><div class="stagehead" id="stagehead"></div><div class="layout"><div class="panel" id="controls"></div><aside class="preview" id="preview"><div class="previewtop"><div class="label">Твой клуб</div><h3 id="clubTitle"></h3><p id="clubSub"></p></div><div class="previewbody"><div><div class="jerseyarea" id="jersey"></div><div class="viewtabs" id="viewtabs"><button class="tab" data-view="home" aria-pressed="true">Дом</button><button class="tab" data-view="away" aria-pressed="false">Выезд</button><button class="tab" data-view="back" aria-pressed="false">Спина</button></div></div><div><div class="scorehead"><span class="label muted">Деньги клуба</span><span class="money" id="budget"></span></div><div id="meters"></div><div id="fit" class="details"></div></div></div></aside></div></section><section id="result" class="stage hidden"></section><section id="library" class="hidden" aria-label="Библиотека кейсов"></section><footer><span>«Вне игры»</span><button type="button" class="analytics-settings" id="analyticsSettings">Настройки аналитики</button><a href="https://t.me/wnegame" target="_blank" rel="noopener">Telegram ↗</a></footer></main>
 <aside id="analyticsBanner" class="analytics-banner hidden" aria-label="Настройки аналитики"><p><strong>Аналитика сайта</strong></p><p>С твоего согласия Яндекс Метрика использует cookies и сведения о посещении и действиях на сайте, чтобы мы могли улучшать проект. Согласие необязательно: все функции доступны и без него. Вебвизор выключен, названия клубов и введённые города не передаются в события аналитики. <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Яндекса</a>. Изменить выбор можно внизу сайта.</p><div class="analytics-actions"><button class="btn primary" id="analyticsAccept" type="button">Разрешить аналитику</button><button class="btn secondary" id="analyticsDecline" type="button">Без аналитики</button></div></aside>
 <script>
